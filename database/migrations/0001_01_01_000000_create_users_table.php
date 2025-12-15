@@ -25,11 +25,6 @@ return new class extends Migration {
             $table->softDeletes();
 
             $table->unique(['tenant_id', 'email']);
-            $table->foreign('tenant_id')
-                ->references('id')
-                ->on('tenants')
-                ->onUpdate('cascade')
-                ->onDelete('cascade');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
